@@ -1,0 +1,9 @@
+{
+  "name": "isbn",
+  "version": "1.0.0",
+  "description": "ISBN书籍信息查询",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

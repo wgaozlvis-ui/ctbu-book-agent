@@ -1,0 +1,84 @@
+<!--pages/user-home/user-home.wxml - 用户公开主页-->
+<view wx:if="{{loading}}" class="empty-box"><text class="empty-icon">👤</text>加载中...</view>
+
+<view wx:if="{{!loading && user}}" class="page">
+  <!-- 顶部信息卡 -->
+  <view class="user-card">
+    <view class="flex-row">
+      <image wx:if="{{user.avatarUrl}}" class="avatar" src="{{user.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar avatar-text">{{user.avatarText}}</view>
+      <view class="flex-1">
+        <view class="u-name">
+          {{user.nickname}}
+          <text wx:if="{{user.verified}}" class="v-badge">✓ 已认证</text>
+        </view>
+        <view class="u-meta">
+          <text wx:if="{{user.department}}">{{user.department}}</text>
+          <text wx:if="{{user.grade}}"> · {{user.grade}}</text>
+          <text wx:if="{{!user.department}}">重庆工商大学</text>
+        </view>
+        <view class="u-sub">加入时间：{{user.timeText || '近期'}}</view>
+      </view>
+      <view class="credit">
+        <view class="credit-score">{{user.creditScore}}</view>
+        <view class="credit-label">信用分</view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-row" wx:if="{{!isSelf}}">
+      <view class="btn-ghost" bindtap="onChat">💬 发起聊天</view>
+      <view class="btn-ghost">⭐ 关注同学</view>
+    </view>
+    <view class="action-row" wx:else>
+      <view class="btn-ghost" bindtap="goSelf">回到我的 →</view>
+    </view>
+  </view>
+
+  <!-- 数据 -->
+  <view class="card sec stats-card">
+    <view class="stat">
+      <view class="stat-num">{{stats.onSale}}</view>
+      <view class="stat-label">在架</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.sold}}</view>
+      <view class="stat-label">已交接</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.goodReviews}}</view>
+      <view class="stat-label">好评</view>
+    </view>
+  </view>
+
+  <!-- 在架书籍 -->
+  <view class="card sec" wx:if="{{books.length}}">
+    <view class="sec-title">TA 在架的书籍</view>
+    <view class="books-grid">
+      <view class="book-item" wx:for="{{books}}" wx:key="_id" data-id="{{item._id}}" bindtap="onBookTap">
+        <image class="book-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="book-title ellipsis">{{item.title}}</view>
+        <view class="book-price">¥{{item.price}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价 -->
+  <view class="card sec" wx:if="{{reviews.length}}">
+    <view class="sec-title">近期评价 ({{reviews.length}})</view>
+    <view class="review-item" wx:for="{{reviews}}" wx:key="_id">
+      <view class="r-row">
+        <view class="r-name">{{item.buyerNickname}}</view>
+        <view class="r-stars">{{item.rating}} 星</view>
+        <view class="r-time">{{item.timeText}}</view>
+      </view>
+      <view class="r-content" wx:if="{{item.content}}">{{item.content}}</view>
+      <view class="r-content empty" wx:else>对方未填写文字</view>
+    </view>
+  </view>
+
+  <view class="card sec" wx:if="{{!reviews.length}}">
+    <view class="sec-title">近期评价</view>
+    <view class="empty-mini">暂无评价</view>
+  </view>
+</view>

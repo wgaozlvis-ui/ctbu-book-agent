@@ -1,0 +1,36 @@
+<!--pages/review/review.wxml - 评价记录-->
+<view class="page">
+  <view class="card sec">
+    <view class="review-title">为本单约定评分</view>
+    <view class="stars">
+      <text
+        wx:for="{{stars}}"
+        wx:key="*this"
+        class="star {{rating >= item ? 'on' : ''}}"
+        data-v="{{item}}"
+        bindtap="onStarTap"
+      >★</text>
+    </view>
+    <view class="rating-label">{{rating === 5 ? '超赞' : rating === 4 ? '满意' : rating === 3 ? '一般' : rating === 2 ? '较差' : '很差'}}</view>
+  </view>
+
+  <view class="card sec">
+    <view class="review-title">快速评价</view>
+    <view class="quick-tags">
+      <text class="quick-tag" bindtap="onQuickTap" data-text="书况与描述一致">书况与描述一致</text>
+      <text class="quick-tag" bindtap="onQuickTap" data-text="交接准时">交接准时</text>
+      <text class="quick-tag" bindtap="onQuickTap" data-text="对方态度很好">对方态度很好</text>
+      <text class="quick-tag" bindtap="onQuickTap" data-text="价格实惠">价格实惠</text>
+      <text class="quick-tag" bindtap="onQuickTap" data-text="包装用心">包装用心</text>
+    </view>
+    <textarea
+      class="review-input"
+      placeholder="补充评价内容（可选）"
+      value="{{content}}"
+      bindinput="onInput"
+      maxlength="200"
+    />
+  </view>
+
+  <view class="btn-primary submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submit">{{submitting ? '提交中...' : '提交评价'}}</view>
+</view>

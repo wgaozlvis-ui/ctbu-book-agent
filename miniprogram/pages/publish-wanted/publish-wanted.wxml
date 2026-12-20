@@ -1,0 +1,35 @@
+<!--pages/publish-wanted/publish-wanted.wxml-->
+<view class="page">
+  <view class="form-intro"><view class="form-kicker">工商书搭子 · 求书计划</view><view class="form-headline">把想找的那本，告诉同学。</view><view class="form-caption">信息越具体，越容易遇见合适的书。</view></view>
+  <view class="card sec">
+    <picker range="{{campuses}}" value="{{campusIndex}}" bindchange="onCampusChange"><view class="form-row"><text class="form-label">意向校区</text><text class="form-input">{{campuses[campusIndex]}} ▾</text></view></picker>
+    <view class="form-row">
+      <text class="form-label">书名 *</text>
+      <input class="form-input" placeholder="想要的教材/资料名称" value="{{title}}" data-field="title" bindinput="onFieldInput" maxlength="50" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">课程名</text>
+      <input class="form-input" placeholder="如：高等数学(上)，可选" value="{{course}}" data-field="course" bindinput="onFieldInput" maxlength="30" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">预算上限</text>
+      <input class="form-input" type="digit" placeholder="1—200元，留空表示不限" value="{{expectPrice}}" data-field="expectPrice" bindinput="onFieldInput" maxlength="6" />
+    </view>
+    <view class="form-row"><text class="form-label">指定版次</text><input class="form-input" placeholder="如：第七版，可选" value="{{edition}}" data-field="edition" bindinput="onFieldInput" maxlength="40" /></view>
+    <view class="form-row"><text class="form-label">ISBN</text><input class="form-input" placeholder="对照教材清单填写，可选" value="{{isbn}}" data-field="isbn" bindinput="onFieldInput" maxlength="20" /></view>
+    <view class="form-col">
+      <text class="form-label">品相要求</text>
+      <view class="cond-options">
+        <view
+          wx:for="{{conditionOptions}}"
+          wx:key="v"
+          class="cond-opt {{condition === item.v ? 'on' : ''}}"
+          data-v="{{item.v}}"
+          bindtap="onConditionTap"
+        >{{item.label}}</view>
+      </view>
+    </view>
+    <view class="tip">求购有效期30天。新书匹配后生成站内通知；校区、预算、品相及填写的ISBN/版次均参与匹配。请到消息页查看。</view>
+    <button class="btn-primary submit-btn" disabled="{{submitting}}" loading="{{submitting}}" bindtap="submit">{{submitting ? '发布中...' : '发布我的求购'}}</button>
+  </view>
+</view>

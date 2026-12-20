@@ -1,0 +1,176 @@
+<!--pages/publish/publish.wxml - 分步发布表单-->
+<view class="page">
+  <view wx:if="{{agentDraft}}" class="agent-draft-note">已带入书搭子草稿，请核对信息、品相和价格，并补齐实物照片后发布。</view>
+
+  <!-- 步骤指示器 -->
+  <view class="steps">
+    <view class="step-dot {{step >= 1 ? 'on' : ''}}">1</view>
+    <view class="step-line {{step >= 2 ? 'on' : ''}}"></view>
+    <view class="step-dot {{step >= 2 ? 'on' : ''}}">2</view>
+    <view class="step-line {{step >= 3 ? 'on' : ''}}"></view>
+    <view class="step-dot {{step >= 3 ? 'on' : ''}}">3</view>
+    <view class="step-line {{step >= 4 ? 'on' : ''}}"></view>
+    <view class="step-dot {{step >= 4 ? 'on' : ''}}">4</view>
+    <view class="step-line {{step >= 5 ? 'on' : ''}}"></view>
+    <view class="step-dot {{step >= 5 ? 'on' : ''}}">5</view>
+    <view class="step-line {{step >= 6 ? 'on' : ''}}"></view>
+    <view class="step-dot {{step >= 6 ? 'on' : ''}}">6</view>
+  </view>
+  <view class="step-title">
+    {{step === 1 ? '拍摄封面，识别ISBN' :
+      step === 2 ? '确认书籍信息' :
+      step === 3 ? '关联课程（可选，最多3门）' :
+      step === 4 ? '品相评估与实物照片' :
+      step === 5 ? '参考价与交接方式' : '确认发布'}}
+  </view>
+
+  <!-- 步骤1：拍照 + ISBN -->
+  <view wx:if="{{step === 1}}" class="card sec">
+    <view class="cover-box" bindtap="chooseCover">
+      <image wx:if="{{coverPath}}" class="cover-preview" src="{{coverPath}}" mode="aspectFill" />
+      <view wx:else class="cover-placeholder">
+        <text class="cover-icon">📷</text>
+        <text>拍摄封面 / 从相册选择</text>
+        <text class="cover-tip">将自动识别ISBN条形码</text>
+      </view>
+    </view>
+    <view class="form-row">
+      <text class="form-label">ISBN</text>
+      <input class="form-input" placeholder="拍照自动识别或手动输入" value="{{isbn}}" bindinput="onISBNInput" bindblur="onISBNConfirm" />
+    </view>
+    <view class="btn-primary submit-btn" bindtap="goStep2">下一步</view>
+  </view>
+
+  <!-- 步骤2：书籍信息 -->
+  <view wx:if="{{step === 2}}" class="card sec">
+    <view class="form-row">
+      <text class="form-label">书名 *</text>
+      <input class="form-input" placeholder="如：高等数学（第七版上册）" value="{{title}}" data-field="title" bindinput="onFieldInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">作者 *</text>
+      <input class="form-input" placeholder="如：同济大学数学系" value="{{author}}" data-field="author" bindinput="onFieldInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">出版社</text>
+      <input class="form-input" placeholder="如：高等教育出版社" value="{{publisher}}" data-field="publisher" bindinput="onFieldInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">版次</text>
+      <input class="form-input" placeholder="如：第7版" value="{{edition}}" data-field="edition" bindinput="onFieldInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">定价 *</text>
+      <input class="form-input" type="digit" placeholder="如：45.9" value="{{originalPrice}}" data-field="originalPrice" bindinput="onFieldInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">分类</text>
+      <view class="cat-options">
+        <view wx:for="{{categories}}" wx:key="key" class="cat-opt {{category === item.key ? 'on' : ''}}" data-key="{{item.key}}" bindtap="onCategoryTap">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="btn-primary submit-btn" bindtap="goStep3">下一步</view>
+  </view>
+
+  <!-- 步骤3：关联课程 -->
+  <view wx:if="{{step === 3}}" class="card sec">
+    <view class="course-selector">
+      <picker range="{{departments}}" value="{{deptIndex}}" data-type="dept" bindchange="onPickerChange">
+        <view class="picker-btn">{{deptIndex >= 0 ? departments[deptIndex] : '选择学院'}} ▾</view>
+      </picker>
+      <picker range="{{grades}}" value="{{gradeIndex}}" data-type="grade" bindchange="onPickerChange">
+        <view class="picker-btn">{{gradeIndex >= 0 ? grades[gradeIndex] : '选择年级'}} ▾</view>
+      </picker>
+      <picker range="{{terms}}" value="{{termIndex}}" data-type="term" bindchange="onPickerChange">
+        <view class="picker-btn">{{termIndex >= 0 ? terms[termIndex] : '选择学期'}} ▾</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="form-label">课程名</text>
+      <input class="form-input" placeholder="如：高等数学(上)" value="{{courseName}}" bindinput="onCourseNameInput" />
+    </view>
+    <view class="add-course-btn" bindtap="addCourse">＋ 添加课程</view>
+
+    <view class="course-list" wx:if="{{courses.length}}">
+      <view class="course-item" wx:for="{{courses}}" wx:key="index">
+        <text class="course-item-text">{{item.department}} · {{item.term}} · {{item.courseName}}</text>
+        <text class="course-del" bindtap="removeCourse" data-index="{{index}}">✕</text>
+      </view>
+    </view>
+    <view class="tip">关联课程后，同学可按课程搜到你的书（非教材可不填）</view>
+    <view class="btn-primary submit-btn" bindtap="goStep4">{{courses.length ? '下一步' : '跳过，下一步'}}</view>
+  </view>
+
+  <!-- 步骤4：品相 + 照片 -->
+  <view wx:if="{{step === 4}}" class="card sec">
+    <view class="cond-grid">
+      <view wx:for="{{conditionOptions}}" wx:key="*this" class="cond-card {{condition === item ? 'on' : ''}}" data-v="{{item}}" bindtap="onConditionTap">
+        <view class="cond-grade">{{item}}</view>
+        <view class="cond-desc">{{conditionMap[item].label}}</view>
+      </view>
+    </view>
+
+    <view class="check-title">检查清单</view>
+    <view class="check-grid">
+      <view class="check-toggle {{notes ? 'bad' : ''}}" bindtap="onCheckToggle" data-key="notes">{{notes ? '✗ 有' : '✓ 无'}}笔记标注</view>
+      <view class="check-toggle {{water ? 'bad' : ''}}" bindtap="onCheckToggle" data-key="water">{{water ? '✗ 有' : '✓ 无'}}水渍</view>
+      <view class="check-toggle {{missing ? 'bad' : ''}}" bindtap="onCheckToggle" data-key="missing">{{missing ? '✗ 有' : '✓ 无'}}缺页</view>
+      <view class="check-toggle {{accessories ? '' : 'bad'}}" bindtap="onCheckToggle" data-key="accessories">{{accessories ? '✓ 附件' : '✗ 附件'}}齐全</view>
+    </view>
+
+    <view class="check-title">实物照片（至少2张：内页翻拍 + 瑕疵特写）</view>
+    <view class="img-grid">
+      <view class="img-item" wx:for="{{extraImages}}" wx:key="*this">
+        <image class="img" src="{{item}}" mode="aspectFill" />
+        <text class="img-del" bindtap="removeImage" data-index="{{index}}">✕</text>
+      </view>
+      <view wx:if="{{extraImages.length < 3}}" class="img-add" bindtap="chooseExtraImages">＋</view>
+    </view>
+
+    <view class="btn-primary submit-btn" bindtap="goStep5">下一步</view>
+  </view>
+
+  <!-- 步骤5：定价 + 物流 -->
+  <view wx:if="{{step === 5}}" class="card sec">
+    <view class="ref-price" wx:if="{{refPrice}}">
+      系统参考价：<text class="price">¥{{refPrice}}</text>（按{{condition}}品相与定价计算）
+      <text class="use-ref" bindtap="useRefPrice">采用</text>
+    </view>
+    <view class="form-row">
+      <text class="form-label">参考价 *</text>
+      <input class="form-input" type="digit" placeholder="1-200元，建议5-15元" value="{{price}}" bindinput="onPriceInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">校区</text>
+      <picker range="{{campuses}}" value="{{campusIndex}}" bindchange="onCampusChange">
+        <view class="picker-btn w-full">{{campuses[campusIndex]}} ▾</view>
+      </picker>
+    </view>
+    <view class="check-title">支持的物流方式（至少一项）</view>
+    <view class="delivery-grid">
+      <view class="delivery-toggle {{delivery.pickup ? 'on' : ''}}" bindtap="onDeliveryToggle" data-key="pickup">📍 校内自取<br/><text class="d-sub">免费，当面交接</text></view>
+      <view class="delivery-toggle {{delivery.errand ? 'on' : ''}}" bindtap="onDeliveryToggle" data-key="errand">🏃 宿舍代送<br/><text class="d-sub">互助代送 · 费用当面协商</text></view>
+      <view class="delivery-toggle {{delivery.express ? 'on' : ''}}" bindtap="onDeliveryToggle" data-key="express">📦 快递寄送<br/><text class="d-sub">运费自理</text></view>
+    </view>
+    <view class="btn-primary submit-btn" bindtap="goStep6">下一步</view>
+  </view>
+
+  <!-- 步骤6：确认 -->
+  <view wx:if="{{step === 6}}" class="card sec">
+    <view class="confirm-imgs">
+      <image wx:for="{{extraImages}}" wx:key="*this" class="confirm-img" src="{{item}}" mode="aspectFill" />
+      <image class="confirm-img" src="{{coverPath}}" mode="aspectFill" />
+    </view>
+    <view class="confirm-row"><text class="c-label">书名</text><text>{{title}}</text></view>
+    <view class="confirm-row"><text class="c-label">作者</text><text>{{author}}</text></view>
+    <view class="confirm-row"><text class="c-label">定价</text><text>¥{{originalPrice}}</text></view>
+    <view class="confirm-row"><text class="c-label">品相</text><text>{{conditionMap[condition].label}}（{{conditionMap[condition].desc}}）</text></view>
+    <view class="confirm-row"><text class="c-label">参考价</text><text class="price">¥{{price}}</text></view>
+    <view class="confirm-row" wx:if="{{courses.length}}"><text class="c-label">课程</text><text>{{courseText}}</text></view>
+    <view class="confirm-row"><text class="c-label">校区</text><text>{{campuses[campusIndex]}}</text></view>
+    <view class="confirm-row"><text class="c-label">物流</text>
+      <text>{{delivery.pickup ? '自取 ' : ''}}{{delivery.errand ? '代送 ' : ''}}{{delivery.express ? '快递' : ''}}</text>
+    </view>
+    <view class="btn-primary submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submit">{{submitting ? '发布中...' : '确认发布'}}</view>
+  </view>
+</view>

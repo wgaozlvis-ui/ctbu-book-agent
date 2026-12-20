@@ -1,0 +1,14 @@
+<view class="book-card" bindtap="onTap">
+  <view class="cover-wrap">
+    <image wx:if="{{cover}}" class="cover" src="{{cover}}" mode="aspectFill" lazy-load binderror="onCoverError" />
+    <view wx:else class="cover-fallback"><text class="cover-kicker">同学的藏书 / CTBU</text><text class="cover-name ellipsis-2">{{book.title}}</text><text class="cover-footer">书有下一站</text></view>
+    <view class="cond-tag cond-{{book.condition}} cond-badge">{{conditionLabel}}</view>
+  </view>
+  <view class="info">
+    <view class="title ellipsis-2">{{book.title}}</view>
+    <view class="edition ellipsis">{{book.edition || '版本待核对'}} · {{book.author || '作者待补充'}}</view>
+    <view class="course ellipsis"><text wx:for="{{book.courses}}" wx:key="index" wx:if="{{index < 1}}" class="course-tag">{{item.courseName}}</text></view>
+    <view class="bottom flex-between"><view class="price"><text class="price-symbol">¥</text><text class="p">{{book.price}}</text></view><view class="campus">{{book.campus || '校区待确认'}}</view></view>
+    <view wx:if="{{book.delivery.pickup}}" class="pickup-note">支持校内当面自取</view>
+  </view>
+</view>

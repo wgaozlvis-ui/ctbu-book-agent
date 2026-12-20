@@ -1,0 +1,114 @@
+<!--pages/profile/profile.wxml - 个人中心-->
+<view class="page">
+  <!-- 资料未完善提醒 -->
+  <view wx:if="{{hasLogin && user && user.profileComplete === false}}" class="incomplete-tip" bindtap="goVerify">
+    <text class="ti-icon">📝</text>
+    <view class="ti-flex">
+      <view class="ti-title">资料未完善</view>
+      <view class="ti-desc">填写昵称/学号/学院/年级后才能发布卖书和发布需求</view>
+    </view>
+    <text class="ti-arrow">›</text>
+  </view>
+
+  <!-- 用户信息卡 -->
+  <view class="user-card" bindtap="onUserCardTap">
+    <view class="flex-row">
+      <image wx:if="{{hasLogin && user && user.avatarUrl}}" class="avatar-img" src="{{user.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-circle">{{hasLogin ? avatarText : '👋'}}</view>
+      <view class="flex-1">
+        <view class="u-name" wx:if="{{hasLogin && user}}">{{user.nickname || '微信用户'}}</view>
+        <view class="u-name" wx:else>点击登录</view>
+        <view class="u-meta">
+          <text wx:if="{{hasLogin && user}}">{{user.department || '重庆工商大学'}}<text wx:if="{{user.major}}"> · {{user.major}}</text><text wx:if="{{user.grade}}"> · {{user.grade}}</text></text>
+          <text wx:else>登录后即可记录教材、发布需求</text>
+          <text wx:if="{{hasLogin && user && user.verified && user.verifyStatus === 'pending'}}" class="v-badge">✓ 已认证 · 复核中</text>
+          <text wx:elif="{{hasLogin && user && user.verified}}" class="v-badge">✓ 已认证</text>
+          <text wx:elif="{{hasLogin && user}}" class="v-badge unverified" catchtap="goVerify">未认证，去认证 ›</text>
+        </view>
+      </view>
+      <view class="credit" wx:if="{{hasLogin && user}}">
+        <view class="credit-score">{{user.creditScore || 100}}</view>
+        <view class="credit-label">信用分</view>
+      </view>
+      <text wx:else class="card-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="card sec stats-card">
+    <view class="stat" bindtap="goMyBooks">
+      <view class="stat-num">{{hasLogin ? stats.onSale : '-'}}</view>
+      <view class="stat-label">在架教材</view>
+    </view>
+    <view class="stat" bindtap="goOrders" data-tab="sell">
+      <view class="stat-num">{{hasLogin ? stats.sold : '-'}}</view>
+      <view class="stat-label">已交接</view>
+    </view>
+    <view class="stat" bindtap="goMyWanteds">
+      <view class="stat-num">{{hasLogin ? stats.wanted : '-'}}</view>
+      <view class="stat-label">我的求购</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{hasLogin ? stats.points : '-'}}</view>
+      <view class="stat-label">积分</view>
+    </view>
+  </view>
+
+  <!-- 记录入口 -->
+  <view class="card sec">
+    <view class="sec-title">我的记录</view>
+    <view class="order-entries">
+      <view class="order-entry" bindtap="goOrders" data-tab="buy">
+        <text class="oe-icon">🛍</text><text>我约定的</text>
+      </view>
+      <view class="order-entry" bindtap="goOrders" data-tab="sell">
+        <text class="oe-icon">📤</text><text>我提供的</text>
+      </view>
+      <view class="order-entry" bindtap="goMyBooks">
+        <text class="oe-icon">📚</text><text>我的书架</text>
+      </view>
+      <view class="order-entry" bindtap="goMyWanteds">
+        <text class="oe-icon">📣</text><text>我的求购</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="card sec">
+    <view class="menu-item" bindtap="goVerify" wx:if="{{hasLogin && user && !user.profileComplete}}">
+      <text>📝 完善资料（必填）</text><text class="menu-tip">填写后即可发布卖书</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goVerify" wx:elif="{{hasLogin && user && !user.verified}}">
+      <text>🎓 学号认证</text><text class="menu-tip">认证后即可发布</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goInvite">
+      <text>🎁 邀请好友</text><text class="menu-tip">推荐给身边同学</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goHelp">
+      <text>❓ 使用帮助</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goAbout">
+      <text>ℹ️ 关于我们</text><text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 账号管理 -->
+  <view class="card sec" wx:if="{{hasLogin}}">
+    <view class="sec-title">账号管理</view>
+    <view class="menu-item" bindtap="goSwitchAccount">
+      <text>🔁 切换账号</text><text class="menu-tip">使用其他账号登录</text><text class="arrow">›</text>
+    </view>
+    <view class="menu-item menu-danger" bindtap="confirmLogout">
+      <text>🚪 退出登录</text><text class="menu-tip">记录会保留</text><text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 未登录时的登录引导 -->
+  <view class="card sec login-guide" wx:else bindtap="goLogin">
+    <view class="lg-title">还没有登录</view>
+    <view class="lg-desc">登录后可以发布卖书信息、发布需求、与同学沟通</view>
+    <view class="lg-btn">立即登录</view>
+  </view>
+
+  <view class="tab-placeholder"></view>
+</view>

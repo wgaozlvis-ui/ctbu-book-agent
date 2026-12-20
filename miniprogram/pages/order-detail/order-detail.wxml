@@ -1,0 +1,81 @@
+<!--pages/order-detail/order-detail.wxml-->
+<view wx:if="{{loading}}" class="empty-box"><text class="empty-icon">🧾</text>加载中...</view>
+
+<view wx:if="{{order}}" class="page">
+  <!-- 状态头 -->
+  <view class="status-header status-{{order.status}}">
+    <view class="status-text">{{statusText}}</view>
+    <view class="status-sub" wx:if="{{(order.status === 'confirmed' || order.status === 'paid') && order.deliveryType === 'pickup'}}">请按约定时间地点当面交接，费用当面结清</view>
+    <view class="status-sub" wx:elif="{{order.status === 'confirmed' || order.status === 'paid'}}">请与对方保持联系，安排交接</view>
+    <view class="status-sub" wx:elif="{{order.status === 'completed'}}">交接已完成，记得评价哦</view>
+  </view>
+
+  <!-- 取书码 -->
+  <view wx:if="{{(order.status === 'confirmed' || order.status === 'paid') && order.deliveryType === 'pickup' && isBuyer}}" class="card sec code-card">
+    <view class="code-title">我的取书码</view>
+    <view class="pickup-code" bindtap="onCopyCode">{{order.pickupCode}}</view>
+    <view class="code-tip">点击复制 · 交接时向对方出示</view>
+  </view>
+
+  <!-- 书籍信息 -->
+  <view class="card sec book-row" bindtap="onBookTap">
+    <image class="thumb" src="{{book.cover}}" mode="aspectFill" />
+    <view class="flex-1">
+      <view class="ellipsis-2 b-title">{{book.title}}</view>
+      <view class="b-meta">{{book.condition}}品 · {{book.campus}}</view>
+      <view class="price"><text class="price-symbol">¥</text><text class="price-value">{{order.price}}</text></view>
+    </view>
+  </view>
+
+  <!-- 约定信息 -->
+  <view class="card sec">
+    <view class="info-row"><text class="i-label">约定编号</text><text class="ellipsis">{{order.orderNo}}</text></view>
+    <view class="info-row"><text class="i-label">约定时间</text><text>{{order.timeText}}</text></view>
+    <view class="info-row"><text class="i-label">物流方式</text><text>{{deliveryLabel}}</text></view>
+    <block wx:if="{{order.deliveryType === 'pickup'}}">
+      <view class="info-row"><text class="i-label">取书点</text><text>{{order.deliveryInfo.spot}}</text></view>
+      <view class="info-row"><text class="i-label">取书时间</text><text>{{order.deliveryInfo.date || '日期请与对方确认'}} {{order.deliveryInfo.time}}</text></view>
+    </block>
+    <block wx:if="{{order.deliveryType === 'errand'}}">
+      <view class="info-row"><text class="i-label">送达地址</text><text>{{order.deliveryInfo.dorm}}</text></view>
+      <view class="info-row" wx:if="{{order.deliveryInfo.errander}}"><text class="i-label">跑腿员</text><text>{{order.deliveryInfo.errander}}</text></view>
+    </block>
+    <block wx:if="{{order.deliveryType === 'express'}}">
+      <view class="info-row"><text class="i-label">收件信息</text><text class="ellipsis">{{order.deliveryInfo.address}}</text></view>
+      <view class="info-row" wx:if="{{order.deliveryInfo.trackingNo}}"><text class="i-label">运单号</text><text>{{order.deliveryInfo.trackingNo}}</text></view>
+    </block>
+    <view class="info-row" wx:if="{{order.message}}"><text class="i-label">对方留言</text><text>{{order.message}}</text></view>
+    <view class="info-row"><text class="i-label">费用结算</text><text class="free-tip">双方当面自行结清（本工具免费，线上不收款）</text></view>
+  </view>
+
+  <!-- 对方信息 -->
+  <view class="card sec counterpart" bindtap="onChat">
+    <view class="avatar-text">{{isBuyer ? '提供方' : '需求方'}}</view>
+    <view class="flex-1">
+      <view class="c-name">{{counterpart.nickname || 'CTBU同学'}}</view>
+      <view class="b-meta">{{counterpart.department || ''}}</view>
+    </view>
+    <view class="chat-entry">💬 联系对方</view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="actions safe-bottom">
+    <block wx:if="{{(order.status === 'confirmed' || order.status === 'paid' || order.status === 'unpaid') && isBuyer}}">
+      <view class="btn-ghost action-btn" bindtap="onCancel">取消约定</view>
+      <view class="btn-primary action-btn" bindtap="onConfirmReceive">确认交接</view>
+    </block>
+    <block wx:if="{{(order.status === 'confirmed' || order.status === 'paid' || order.status === 'unpaid') && !isBuyer}}">
+      <view class="btn-ghost action-btn" bindtap="onCancel">取消约定</view>
+      <view class="btn-primary action-btn" bindtap="onDelivered">已交接 / 已发货</view>
+    </block>
+    <block wx:if="{{order.status === 'delivering' && isBuyer}}">
+      <view class="btn-primary action-btn" bindtap="onConfirmReceive">确认交接</view>
+    </block>
+    <block wx:if="{{order.status === 'completed' && isBuyer && !reviewed}}">
+      <view class="btn-primary action-btn" bindtap="goReview">评价记录</view>
+    </block>
+    <block wx:if="{{order.status === 'completed' && reviewed}}">
+      <view class="reviewed-tag">✓ 已评价</view>
+    </block>
+  </view>
+</view>

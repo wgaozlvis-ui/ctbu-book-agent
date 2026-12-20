@@ -1,0 +1,23 @@
+<!--pages/my-books/my-books.wxml - 我的书架-->
+<view class="page">
+  <view wx:for="{{books}}" wx:key="_id" class="card book-row">
+    <image class="thumb" src="{{item.cover}}" mode="aspectFill" bindtap="onBookTap" data-id="{{item._id}}" />
+    <view class="flex-1">
+      <view class="ellipsis-2 b-title" bindtap="onBookTap" data-id="{{item._id}}">{{item.title}}</view>
+      <view class="b-tags">
+        <text class="cond-tag cond-{{item.condition}}">{{item.condition}}</text>
+        <text class="status-tag status-{{item.status}}">{{item.status === 'onsale' ? '在架' : item.status === 'sold' ? '已交接' : '已下架'}}</text>
+      </view>
+      <view class="flex-between">
+        <view class="price"><text class="price-symbol">¥</text><text class="price-value">{{item.price}}</text></view>
+        <view class="manage-btn" wx:if="{{item.status !== 'sold'}}" bindtap="onOffShelf" data-id="{{item._id}}">管理</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty-box"><text class="empty-icon">📚</text>加载中...</view>
+  <view wx:if="{{!loading && books.length === 0}}" class="empty-box">
+    <text class="empty-icon">📚</text>
+    <text>书架空空如也，去录入第一本教材吧</text>
+  </view>
+</view>

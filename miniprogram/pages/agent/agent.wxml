@@ -1,0 +1,42 @@
+<view class="agent-page">
+  <view class="intro">
+    <view class="intro-top"><text class="eyebrow">CTBU / 工商书搭子</text><text class="reset" bindtap="clearChat">新对话</text></view>
+    <view class="headline">同学，说说你想找哪本书。</view>
+    <view class="intro-copy">说说你想买什么、卖什么，剩下的我来帮你整理。</view>
+    <picker range="{{campuses}}" value="{{campusIndex}}" bindchange="onCampusChange" disabled="{{busy}}"><view class="agent-campus">优先找：{{campus || '全部校区'}} ⌄ <text>可在对话中更改条件</text></view></picker>
+    <scroll-view scroll-x class="skills" show-scrollbar="{{false}}">
+      <view wx:for="{{skills}}" wx:key="id" class="skill {{selectedSkill === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="chooseSkill">{{item.label}}</view>
+    </scroll-view>
+  </view>
+  <scroll-view class="conversation" scroll-y scroll-with-animation scroll-into-view="{{scrollTarget}}">
+    <view wx:if="{{!messages.length}}" class="welcome">
+      <view class="welcome-mark">搭</view>
+      <view class="welcome-title">工商书搭子，陪你淘好书</view>
+      <view class="welcome-copy">从课程找教材，从闲置换预算。也能帮你估价、整理卖书和求购草稿。</view>
+      <view class="starter-list"><view wx:for="{{starters}}" wx:key="*this" class="starter" data-index="{{index}}" bindtap="useStarter">{{item}} <text>↗</text></view></view>
+      <view class="welcome-note">发布前由你确认 · 同学自由议价 · 校内当面交接</view>
+    </view>
+    <view wx:for="{{messages}}" wx:key="id" class="message {{item.role}}">
+      <view wx:if="{{item.role === 'assistant'}}" class="speaker">书搭子 · {{item.mode}}</view>
+      <text class="message-text" selectable>{{item.text}}</text>
+      <view wx:if="{{item.books.length}}" class="book-results">
+        <view wx:for="{{item.books}}" wx:for-item="book" wx:key="_id" class="result-book" data-id="{{book._id}}" bindtap="openBook">
+          <view class="result-heading"><text class="book-title">{{book.title}}</text><text class="book-price">¥{{book.price}}</text></view>
+          <view class="book-meta">{{book.condition}}品 · {{book.campus}} {{book.edition}}</view>
+          <view class="book-author">{{book.author}} <text class="detail-link">查看详情 ›</text></view>
+        </view>
+      </view>
+      <view wx:for="{{item.actions}}" wx:for-item="action" wx:for-index="actionIndex" wx:key="type" class="action" data-message="{{item.id}}" data-index="{{actionIndex}}" bindtap="onAction">{{action.label}} <text>›</text></view>
+    </view>
+    <view wx:if="{{busy}}" class="thinking">正在整理你的需求…</view>
+    <view wx:if="{{lastRequest && !busy}}" class="retry" bindtap="retry">本次请求未完成，点此重试</view>
+    <view id="chat-bottom" class="chat-bottom"></view>
+  </scroll-view>
+  <view class="composer safe-bottom">
+    <view class="notice">{{notice}}</view>
+    <view class="input-row">
+      <input class="prompt" maxlength="800" value="{{input}}" bindinput="onInput" bindconfirm="send" confirm-type="send" placeholder="例如：帮我找30元以内的高数" disabled="{{busy}}" />
+      <button class="send" bindtap="send" disabled="{{busy || !input}}" loading="{{busy}}">发送</button>
+    </view>
+  </view>
+</view>

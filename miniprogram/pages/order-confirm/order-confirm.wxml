@@ -1,0 +1,106 @@
+<!--pages/order-confirm/order-confirm.wxml-->
+<view wx:if="{{loading}}" class="empty-box"><text class="empty-icon">📖</text>加载中...</view>
+
+<view wx:if="{{book}}" class="page">
+  <!-- 书籍摘要 -->
+  <view class="card sec book-summary">
+    <image class="thumb" src="{{book.cover}}" mode="aspectFill" />
+    <view class="flex-1">
+      <view class="ellipsis-2 b-title">{{book.title}}</view>
+      <view class="b-meta">{{book.author}} · {{book.condition}}品 · {{book.campus}}</view>
+      <view class="price"><text class="price-symbol">¥</text><text class="price-value">{{book.price}}</text></view>
+    </view>
+  </view>
+
+  <!-- 物流方式 -->
+  <view class="card sec">
+    <view class="sec-title">和同学约好怎么交接</view>
+    <view
+      wx:for="{{deliveryList}}"
+      wx:key="key"
+      class="delivery-option {{deliveryKey === item.key ? 'on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onDeliveryTap"
+    >
+      <view class="d-main">
+        <text class="d-icon">{{item.key === 'pickup' ? '📍' : item.key === 'errand' ? '🏃' : '📦'}}</text>
+        <text class="d-name">{{item.label}}</text>
+        <text class="d-desc">{{item.desc}}</text>
+      </view>
+      <text class="d-fee">{{item.key === 'pickup' ? '免费' : '费用协商'}}</text>
+    </view>
+
+    <!-- 自取信息 -->
+    <view wx:if="{{deliveryKey === 'pickup'}}" class="delivery-form">
+      <picker range="{{campuses}}" value="{{campusIndex}}" bindchange="onCampusChange">
+        <view class="form-row">
+          <text class="form-label">校区</text>
+          <text class="form-value">{{campuses[campusIndex]}} ▾</text>
+        </view>
+      </picker>
+      <view class="form-row">
+        <text class="form-label">具体取书点</text>
+        <input class="form-input2" placeholder="双方确认的校内公共地点" value="{{spotNote}}" data-field="spotNote" bindinput="onFieldInput" maxlength="30" />
+      </view>
+      <view class="spot-options"><view wx:for="{{spots}}" wx:key="*this" class="spot-chip {{spotNote === item ? 'on' : ''}}" data-spot="{{item}}" bindtap="chooseSpot">{{item}}</view></view>
+      <view class="tip">以上为公共区域类型；请与对方确认具体位置和开放情况。</view>
+      <picker mode="date" value="{{pickupDate}}" start="{{today}}" bindchange="onDateChange"><view class="form-row"><text class="form-label">取书日期</text><text class="form-value">{{pickupDate || '请选择日期'}} ▾</text></view></picker>
+      <picker mode="time" value="{{pickupTime}}" start="08:00" end="21:00" bindchange="onTimeChange">
+        <view class="form-row">
+          <text class="form-label">取书时间</text>
+          <text class="form-value">{{pickupTime || '请选择取书时间'}} ▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 代送信息 -->
+    <view wx:if="{{deliveryKey === 'errand'}}" class="delivery-form">
+      <view class="form-row">
+        <text class="form-label">宿舍楼号</text>
+        <input class="form-input2" placeholder="如：17栋" value="{{dormBuilding}}" data-field="dormBuilding" bindinput="onFieldInput" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">房号</text>
+        <input class="form-input2" placeholder="如：528" value="{{dormRoom}}" data-field="dormRoom" bindinput="onFieldInput" />
+      </view>
+      <view class="tip">由同学互助送达宿舍，费用与对方协商</view>
+    </view>
+
+    <!-- 快递信息 -->
+    <view wx:if="{{deliveryKey === 'express'}}" class="delivery-form">
+      <view class="form-row">
+        <text class="form-label">收件人</text>
+        <input class="form-input2" placeholder="姓名" value="{{name}}" data-field="name" bindinput="onFieldInput" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">手机号</text>
+        <input class="form-input2" type="number" placeholder="11位手机号" value="{{phone}}" data-field="phone" bindinput="onFieldInput" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">收件地址</text>
+        <input class="form-input2" placeholder="省市区 + 详细地址" value="{{address}}" data-field="address" bindinput="onFieldInput" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 留言 -->
+  <view class="card sec">
+    <view class="sec-title">给对方留言</view>
+    <textarea class="msg-input" placeholder="如：希望明天下午取书，书本请带上附件" value="{{message}}" data-field="message" bindinput="onFieldInput" maxlength="100" />
+  </view>
+
+  <!-- 费用说明 -->
+  <view class="card sec">
+    <view class="fee-row"><text>参考价格</text><view class="price"><text class="price-symbol">¥</text><text class="price-value">{{book.price}}</text></view></view>
+    <view class="fee-row total"><text>费用说明</text><text class="free-tool-tip">本工具免费 · 线上不收款</text></view>
+    <view class="tip">提交前请通过站内聊天确认最终价格、日期和地点。先核对ISBN、版次与品相，再当面结清；平台不参与资金往来。</view>
+  </view>
+
+  <view class="pay-bar safe-bottom">
+    <view class="pay-total">
+      参考价格 <view class="price"><text class="price-symbol">¥</text><text class="price-value">{{book.price}}</text></view>
+    </view>
+    <view class="pay-btn {{submitting ? 'disabled' : ''}}" bindtap="submitOrder">{{submitting ? '提交中...' : '提交交接约定'}}</view>
+  </view>
+  <view class="bar-placeholder"></view>
+</view>

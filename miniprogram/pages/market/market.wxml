@@ -1,0 +1,44 @@
+<view class="market-page">
+  <view class="campus-bar">
+    <view class="campus-identity"><view class="campus-monogram">工商</view><text>重庆工商大学 · 同学书市</text></view>
+    <picker range="{{campuses}}" value="{{campusIndex}}" bindchange="onCampusChange"><view class="campus-select">{{campus || '全部校区'}}⌄</view></picker>
+  </view>
+  <view class="hero">
+    <view class="hero-kicker">一本旧书，一位新搭子</view>
+    <view class="hero-title">让旧书，<view>遇见下一位工商人。</view></view>
+    <view class="hero-note">同校流转 · 自由议价 · 当面验书</view>
+    <view class="hero-art" aria-hidden="true"><view class="art-orbit"></view><view class="paper paper-back"><text>知识</text><text>继续流动</text></view><view class="paper paper-front"><text class="paper-code">CTBU / BOOKS</text><text class="paper-title">下一页，
+是你的故事。</text><text class="paper-line"></text><text class="paper-foot">READ · REUSE · RECONNECT</text></view><view class="art-seal">书有下一站</view></view>
+  </view>
+  <view class="search-row">
+    <view class="search-box"><view class="search-glyph"></view><input class="search-input" placeholder="书名 / ISBN / 课程 / 作者" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" maxlength="80"/><text wx:if="{{keyword}}" class="clear-search" bindtap="clearSearch">×</text><view class="scan-link" bindtap="onScan">扫码</view></view>
+    <view class="search-button" bindtap="onSearch">找书</view>
+  </view>
+  <view class="quick-actions">
+    <view class="quick-item" bindtap="goPublish"><view class="quick-icon icon-sell">＋</view><text class="quick-title">我要卖书</text><text class="quick-sub">闲置换下一程</text></view>
+    <view class="quick-item" bindtap="goWanted"><view class="quick-icon icon-want">求</view><text class="quick-title">发个求购</text><text class="quick-sub">让书来找你</text></view>
+    <view class="quick-item" bindtap="openAgent" data-task="price-book"><view class="quick-icon icon-price">¥</view><text class="quick-title">旧书估价</text><text class="quick-sub">有依据再定价</text></view>
+    <view class="quick-item" bindtap="openAgent" data-task="trade-guide"><view class="quick-icon icon-meet">约</view><text class="quick-title">交接指南</text><text class="quick-sub">先验书再结清</text></view>
+  </view>
+  <view class="buddy-card" bindtap="openAgent" data-task="find-book"><view class="buddy-mark">搭</view><view class="buddy-copy"><view class="buddy-name">工商书搭子 <text class="buddy-tag">你的找书助手</text></view><view class="buddy-example">“30元以内的高数，{{campus || '南岸校区'}}自取”</view></view><text class="buddy-arrow">↗</text></view>
+  <view class="section-header"><text class="section-title">课本刚刚好</text><text class="section-note">按课程找，记得核对版本</text></view>
+  <scroll-view class="course-scroll" scroll-x show-scrollbar="{{false}}"><view wx:for="{{courses}}" wx:key="*this" class="course-chip" data-course="{{item}}" bindtap="onCourseTap">{{item}} <text>↗</text></view></scroll-view>
+  <view class="section-header bookshelf-heading"><text class="section-title">同学的书架</text><text class="section-note">{{campus || '全部校区'}} · 正在流转</text></view>
+  <scroll-view class="category-bar" scroll-x show-scrollbar="{{false}}"><view wx:for="{{categories}}" wx:key="key" class="category-item {{activeCategory === item.key ? 'on' : ''}}" data-key="{{item.key}}" bindtap="onCategoryTap">{{item.label}}</view></scroll-view>
+  <view class="sort-bar"><view class="sort-left"><text class="sort-item {{sort === 'latest' ? 'on' : ''}}" data-sort="latest" bindtap="onSort">最新发布</text><text class="sort-item {{sort === 'price' ? 'on' : ''}}" data-sort="price" bindtap="onSort">价格从低到高</text></view><text class="filter-toggle {{filterCount ? 'on' : ''}}" bindtap="toggleFilter">筛选{{filterCount ? ' · ' + filterCount : ''}} ⌄</text></view>
+  <view class="filter-panel" wx:if="{{showFilter}}">
+    <view class="filter-heading">找到更合适的那一本</view>
+    <picker range="{{departments}}" bindchange="onFilterDept"><view class="filter-row"><text>关联学院</text><text>{{filterDept || '全部学院'}} ›</text></view></picker>
+    <view class="filter-label">品相等级</view><view class="condition-row"><view class="filter-chip {{!filterCondition ? 'on' : ''}}" data-v="" bindtap="onFilterCondition">不限</view><view wx:for="{{['S','A','B','C']}}" wx:key="*this" class="filter-chip {{filterCondition === item ? 'on' : ''}}" data-v="{{item}}" bindtap="onFilterCondition">{{item}}品</view></view>
+    <view class="filter-label">我的预算</view><view class="budget-row"><view wx:for="{{[10,20,30,50]}}" wx:key="*this" class="filter-chip {{maxPrice == item ? 'on' : ''}}" data-value="{{item}}" bindtap="setBudget">≤{{item}}元</view><input class="budget-input" type="digit" placeholder="自定上限" value="{{maxPrice}}" bindinput="onBudgetInput" maxlength="6"/></view>
+    <view class="filter-actions"><view class="filter-reset" bindtap="onFilterReset">重置筛选</view><view class="filter-apply" bindtap="onFilterApply">看看这些书</view></view>
+  </view>
+  <view class="active-constraints"><text class="constraint {{pickupOnly ? 'selected' : ''}}" bindtap="togglePickup">{{pickupOnly ? '✓ ' : ''}}支持当面自取</text><text wx:if="{{maxPrice}}" class="constraint">预算 ≤¥{{maxPrice}}</text><text wx:if="{{keyword}}" class="constraint">{{keyword}}</text></view>
+  <view class="waterfall"><view class="col"><book-card wx:for="{{books}}" wx:key="_id" wx:if="{{index % 2 === 0}}" book="{{item}}"/></view><view class="col"><book-card wx:for="{{books}}" wx:key="_id" wx:if="{{index % 2 === 1}}" book="{{item}}"/></view></view>
+  <view wx:if="{{loading}}" class="loading-state">正在翻翻同学们的书架…</view>
+  <view wx:elif="{{error}}" class="empty-state"><view class="empty-symbol">!</view><view class="empty-title">书架暂时走神了</view><view class="empty-copy">{{error}}</view><view class="empty-primary" bindtap="retry">重新加载</view></view>
+  <view wx:elif="{{!books.length}}" class="empty-state"><view class="empty-symbol">书</view><view class="empty-title">这本书，还在等一个相遇</view><view class="empty-copy">试试放宽预算和筛选，或发个求购，有合适的新书发布时会生成站内匹配提醒。</view><view class="empty-primary" bindtap="goWanted">发布我的求购</view><view class="empty-secondary" bindtap="resetAll">清空关键词与筛选</view></view>
+  <view wx:if="{{noMore && books.length}}" class="load-end">书架翻到底啦，下一本好书等你分享</view>
+  <view class="market-footer">学生交流工具 · 非校方官方平台 · 平台不收取交易佣金</view>
+  <view class="tab-placeholder"></view>
+</view>

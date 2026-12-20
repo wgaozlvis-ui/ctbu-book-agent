@@ -1,0 +1,28 @@
+<!--pages/orders/orders.wxml - 我的记录-->
+<view class="page">
+  <view class="tab-bar">
+    <view class="o-tab {{tab === 'buy' ? 'on' : ''}}" data-tab="buy" bindtap="onTabTap">我约定的</view>
+    <view class="o-tab {{tab === 'sell' ? 'on' : ''}}" data-tab="sell" bindtap="onTabTap">我提供的</view>
+  </view>
+
+  <view wx:for="{{orders}}" wx:key="_id" class="card order-row" bindtap="onOrderTap" data-id="{{item._id}}">
+    <image class="thumb" src="{{item.bookImage}}" mode="aspectFill" />
+    <view class="flex-1">
+      <view class="flex-between">
+        <view class="ellipsis o-title">{{item.bookTitle}}</view>
+        <view class="o-status o-{{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="o-meta">{{item.role === 'buyer' ? '约定' : '提供'}} · {{item.timeText}}</view>
+      <view class="flex-between">
+        <view class="price"><text class="price-symbol">¥</text><text class="price-value">{{item.price}}</text></view>
+        <view class="o-arrow">详情 ›</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty-box"><text class="empty-icon">🧾</text>加载中...</view>
+  <view wx:if="{{!loading && orders.length === 0}}" class="empty-box">
+    <text class="empty-icon">🧾</text>
+    <text>暂无{{tab === 'buy' ? '约定' : '提供'}}记录</text>
+  </view>
+</view>

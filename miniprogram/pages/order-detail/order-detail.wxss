@@ -1,0 +1,78 @@
+/* pages/order-detail/order-detail.wxss */
+.page { padding: 20rpx; }
+.sec { margin-bottom: 20rpx; }
+
+.status-header {
+  background: linear-gradient(120deg, #4a6ef5 0%, #6a8bff 100%);
+  border-radius: 20rpx;
+  padding: 40rpx 32rpx;
+  color: #fff;
+  margin-bottom: 20rpx;
+}
+.status-text { font-size: 38rpx; font-weight: 700; }
+.status-sub { font-size: 24rpx; opacity: 0.85; margin-top: 10rpx; }
+.status-cancelled { background: linear-gradient(120deg, #9aa0b4 0%, #b5bac8 100%); }
+.status-completed { background: linear-gradient(120deg, #0e9f6e 0%, #34c48e 100%); }
+
+.code-card { text-align: center; padding: 40rpx; }
+.code-title { font-size: 26rpx; color: #646a7c; }
+.pickup-code {
+  font-size: 88rpx;
+  font-weight: 800;
+  letter-spacing: 16rpx;
+  color: var(--primary);
+  margin: 16rpx 0;
+  font-family: 'Courier New', monospace;
+}
+.code-tip { font-size: 22rpx; color: #9aa0b4; }
+
+.book-row { display: flex; gap: 20rpx; }
+.thumb { width: 130rpx; height: 172rpx; border-radius: 10rpx; background: #eef0f5; flex-shrink: 0; }
+.b-title { font-size: 28rpx; font-weight: 600; }
+.b-meta { font-size: 22rpx; color: #9aa0b4; margin: 8rpx 0; }
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  border-bottom: 1rpx solid #f5f5ed;
+}
+.info-row:last-child { border-bottom: none; }
+.i-label { color: #9aa0b4; flex-shrink: 0; margin-right: 24rpx; }
+.free-tip { color: #0e9f6e; font-weight: 600; text-align: right; }
+
+.counterpart { display: flex; align-items: center; gap: 20rpx; }
+.avatar-text {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.c-name { font-size: 28rpx; font-weight: 600; }
+.chat-entry {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 32rpx;
+  padding: 12rpx 28rpx;
+  font-size: 24rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 0 40rpx;
+}
+.action-btn { flex: 1; }
+.reviewed-tag {
+  flex: 1;
+  text-align: center;
+  color: #10b981;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+}

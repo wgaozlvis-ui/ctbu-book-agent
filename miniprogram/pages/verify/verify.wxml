@@ -1,0 +1,97 @@
+<!--pages/verify/verify.wxml - 必填资料 + CTBU 学号与班级认证-->
+<view class="page">
+  <!-- 顶部说明 -->
+  <view class="card intro">
+    <text class="intro-icon">🎓</text>
+    <view class="intro-title">重庆工商大学学号认证</view>
+    <view class="intro-desc">
+      请填写 CTBU 10 位学号（入学年份4位 + 学院代码2位 + 班级2位 + 班内序号2位）与所在专业，系统将自动核验。信息仅用于校内身份核验，不会公开你的学号与姓名。
+    </view>
+  </view>
+
+  <!-- 已有账号被驳回 -->
+  <view wx:if="{{status === 'rejected'}}" class="card sec status-card rejected">
+    <text class="status-icon">❌</text>
+    <view class="status-title">上次认证未通过</view>
+    <view class="status-desc">{{rejectReason || '信息有误，请修改后重新提交'}}</view>
+  </view>
+
+  <!-- 审核中 -->
+  <view wx:if="{{status === 'pending'}}" class="card sec status-card">
+    <text class="status-icon">⏳</text>
+    <view class="status-title">资料已提交，正在复核中</view>
+    <view class="status-desc">已通过学号规则自动校验，人工复核将在24小时内完成，不影响正常使用</view>
+  </view>
+
+  <!-- 表单（必填资料 + 选填联系方式） -->
+  <view class="card sec">
+    <view class="form-row">
+      <text class="form-label">昵称<text class="required">*</text></text>
+      <input class="form-input" placeholder="如：张同学 / 哆啦A梦" value="{{nickname}}" data-field="nickname" bindinput="onFieldInput" maxlength="16" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">学号<text class="required">*</text></text>
+      <input class="form-input" type="number" placeholder="10位学号，如 2021401900" value="{{studentId}}" bindinput="onSidInput" maxlength="10" />
+    </view>
+
+    <!-- 学号解析结果 -->
+    <view wx:if="{{sidInfo && sidInfo.valid}}" class="sid-hint">
+      <view class="sid-hint-title">学号解析</view>
+      <view class="sid-hint-row">
+        <text>{{sidInfo.entranceYear}}级</text>
+        <text>学院代码 {{sidInfo.collegeCode}}</text>
+        <text>{{sidInfo.classNo}}班</text>
+        <text>序号 {{sidInfo.seqNo}}</text>
+      </view>
+      <view class="sid-hint-tip">年级已自动带出；班级需与学号一致，请填写含「{{sidInfo.classNo}}」的班级名</view>
+    </view>
+    <view wx:elif="{{studentId.length === 10 && sidInfo}}" class="sid-err">{{sidInfo.message}}</view>
+
+    <view class="form-row">
+      <text class="form-label">真实姓名<text class="required">*</text></text>
+      <input class="form-input" placeholder="用于身份核验" value="{{realName}}" data-field="realName" bindinput="onFieldInput" maxlength="20" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">班级</text>
+      <input class="form-input" placeholder="选填，如：会计2103班" value="{{className}}" data-field="className" bindinput="onFieldInput" maxlength="30" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">学院<text class="required">*</text></text>
+      <picker range="{{deptOptions}}" value="{{deptIndex}}" bindchange="onDeptChange">
+        <view class="picker-val">{{deptIndex >= 0 ? deptOptions[deptIndex] : '选择学院'}} ▾</view>
+      </picker>
+    </view>
+    <view wx:if="{{deptOther}}" class="form-row">
+      <text class="form-label">学院名称<text class="required">*</text></text>
+      <input class="form-input" placeholder="请填写学院全称" value="{{deptCustom}}" bindinput="onDeptCustom" maxlength="30" />
+    </view>
+    <view wx:if="{{!deptOther}}" class="form-row">
+      <text class="form-label">专业<text class="required">*</text></text>
+      <picker range="{{majorList}}" value="{{majorIndex}}" bindchange="onMajorChange" disabled="{{deptIndex < 0}}">
+        <view class="picker-val">
+          {{majorIndex >= 0 ? majorList[majorIndex] : (deptIndex < 0 ? '先选学院' : '选择专业')}} ▾
+        </view>
+      </picker>
+    </view>
+    <view wx:if="{{majorOther}}" class="form-row">
+      <text class="form-label">专业名称<text class="required">*</text></text>
+      <input class="form-input" placeholder="请填写专业全称" value="{{majorCustom}}" bindinput="onMajorCustom" maxlength="30" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">年级<text class="required">*</text></text>
+      <picker range="{{grades}}" value="{{gradeIndex}}" data-type="grade" bindchange="onPickerChange">
+        <view class="picker-val">{{gradeIndex >= 0 ? grades[gradeIndex] : '选择年级'}} ▾</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" placeholder="选填，便于联系" value="{{phone}}" data-field="phone" bindinput="onFieldInput" maxlength="11" />
+    </view>
+
+    <view class="btn-primary submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中...' : (status === 'rejected' ? '重新提交' : '提交')}}
+    </view>
+
+    <view class="tip">提交后即可录入教材、发布需求、联系同学</view>
+  </view>
+</view>

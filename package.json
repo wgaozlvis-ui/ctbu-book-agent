@@ -1,0 +1,8 @@
+{
+  "name": "ctbu-campus-book-agent",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test tests/agent.test.js tests/campus.test.js", "check": "node scripts/check-project.js" },
+  "engines": { "node": ">=18" }
+}

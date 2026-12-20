@@ -1,0 +1,4 @@
+interface:
+  display_name: "校园二手书 Agent 开发"
+  short_description: "维护微信小程序校园二手书助手的找书、估价、交易草稿及云端工具调用"
+  default_prompt: "使用 $campus-book-agent 扩展这个校园二手书小程序的 Agent 能力并验证现有交易流程。"

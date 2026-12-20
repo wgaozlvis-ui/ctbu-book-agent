@@ -1,0 +1,60 @@
+<!--pages/messages/messages.wxml - 消息中心-->
+<view class="page">
+  <view class="tab-bar">
+    <view class="msg-tab {{tab === 'chats' ? 'on' : ''}}" data-tab="chats" bindtap="onTabTap">
+      聊天
+      <view wx:if="{{chatUnread > 0}}" class="red-dot"></view>
+    </view>
+    <view class="msg-tab {{tab === 'notices' ? 'on' : ''}}" data-tab="notices" bindtap="onTabTap">
+      通知
+      <view wx:if="{{notiUnread > 0}}" class="red-dot"></view>
+    </view>
+  </view>
+
+  <!-- 聊天列表 -->
+  <block wx:if="{{tab === 'chats'}}">
+    <view wx:for="{{chats}}" wx:key="_id" class="card chat-item" bindtap="onChatTap" data-id="{{item._id}}">
+      <image wx:if="{{item.peerAvatar}}" class="chat-avatar-img" src="{{item.peerAvatar}}" mode="aspectFill" />
+      <view wx:else class="chat-avatar">{{item.peerFirst}}</view>
+      <view class="flex-1">
+        <view class="flex-between">
+          <view class="chat-name ellipsis">{{item.peerName || 'CTBU同学'}}</view>
+          <view class="chat-time">{{item.timeText}}</view>
+        </view>
+        <view class="flex-between">
+          <view class="chat-last ellipsis">
+            {{item.lastFromMe ? '我：' : ''}}{{item.lastMessage}}
+          </view>
+          <view wx:if="{{!item.lastRead}}" class="red-dot dot-inline"></view>
+        </view>
+        <view class="chat-book ellipsis">📖 {{item.bookTitle}}</view>
+      </view>
+    </view>
+    <view wx:if="{{!loading && chats.length === 0}}" class="empty-box">
+      <text class="empty-icon">💬</text>
+      <text>暂无聊天，去教材库看看吧</text>
+    </view>
+  </block>
+
+  <!-- 通知列表 -->
+  <block wx:if="{{tab === 'notices'}}">
+    <view wx:for="{{notifications}}" wx:key="_id" class="card noti-item {{item.read ? '' : 'unread'}}" bindtap="onNotiTap" data-noti="{{item}}">
+      <view class="noti-icon">
+        {{item.type === 'order' ? '🧾' : item.type === 'match' ? '🎯' : item.type === 'system' ? '📢' : '🔔'}}
+      </view>
+      <view class="flex-1">
+        <view class="flex-between">
+          <view class="noti-title">{{item.title}}</view>
+          <view class="chat-time">{{item.timeText}}</view>
+        </view>
+        <view class="noti-content">{{item.content}}</view>
+      </view>
+    </view>
+    <view wx:if="{{!loading && notifications.length === 0}}" class="empty-box">
+      <text class="empty-icon">🔔</text>
+      <text>暂无通知</text>
+    </view>
+  </block>
+
+  <view class="tab-placeholder"></view>
+</view>

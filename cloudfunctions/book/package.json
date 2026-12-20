@@ -1,0 +1,9 @@
+{
+  "name": "book",
+  "version": "1.0.0",
+  "description": "书籍：发布、搜索、详情、书架管理",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

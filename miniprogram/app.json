@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/market/market",
+    "pages/agent/agent",
+    "pages/wanted/wanted",
+    "pages/publish/publish",
+    "pages/messages/messages",
+    "pages/profile/profile",
+    "pages/book-detail/book-detail",
+    "pages/order-confirm/order-confirm",
+    "pages/order-detail/order-detail",
+    "pages/chat/chat",
+    "pages/publish-wanted/publish-wanted",
+    "pages/my-books/my-books",
+    "pages/orders/orders",
+    "pages/verify/verify",
+    "pages/review/review",
+    "pages/user-home/user-home",
+    "pages/login/login"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "工商书搭子",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5ed",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9AA0B4",
+    "selectedColor": "#31593d",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/market/market",
+        "text": "逛书市"
+      },
+      {
+        "pagePath": "pages/wanted/wanted",
+        "text": "求书墙"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

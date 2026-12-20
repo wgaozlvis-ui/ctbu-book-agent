@@ -1,0 +1,92 @@
+<!--pages/book-detail/book-detail.wxml-->
+<view wx:if="{{loading}}" class="empty-box"><text class="empty-icon">📖</text>加载中...</view>
+
+<view wx:if="{{book}}" class="page">
+  <!-- 图片轮播 -->
+  <view class="swiper-wrap">
+    <swiper class="swiper" bindchange="onSwiperChange" indicator-dots="{{false}}">
+      <swiper-item wx:for="{{book.images}}" wx:key="*this">
+        <image class="swiper-img" src="{{item}}" mode="aspectFill" bindtap="onPreviewImage" data-url="{{item}}" />
+      </swiper-item>
+    </swiper>
+    <view class="swiper-count">{{current + 1}}/{{book.images.length}}</view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="card sec">
+    <view class="flex-between">
+      <view class="price">
+        <text class="price-symbol">¥</text><text class="price-value">{{book.price}}</text>
+        <text class="original">定价 ¥{{book.originalPrice}}</text>
+      </view>
+      <view class="cond-tag cond-{{book.condition}}">{{conditionInfo.label}}</view>
+    </view>
+    <view class="book-title">{{book.title}}</view>
+    <view class="meta">
+      <text>{{book.author}}</text>
+      <text wx:if="{{book.publisher}}"> · {{book.publisher}}</text>
+      <text wx:if="{{book.edition}}"> · {{book.edition}}</text>
+    </view>
+    <view wx:if="{{book.isbn}}" class="meta">ISBN：{{book.isbn}}</view>
+
+    <!-- 课程标签 -->
+    <view class="course-wrap" wx:if="{{book.courses.length}}">
+      <view
+        class="course-tag course-big"
+        wx:for="{{book.courses}}"
+        wx:key="index"
+        bindtap="onCourseTap"
+        data-course="{{item.courseName}}"
+      >📘 {{item.courseName}}</view>
+    </view>
+
+    <!-- 品相检查清单 -->
+    <view class="checklist">
+      <view class="checklist-title">品相说明（{{conditionInfo.desc}}）</view>
+      <view class="checklist-grid"><view wx:for="{{book.checks}}" wx:key="label" class="check-item {{item.bad ? 'bad' : ''}}">{{item.label}}：{{item.value}}</view></view>
+    </view>
+  </view>
+
+  <!-- 物流方式 -->
+  <view class="card sec">
+    <view class="sec-title">配送方式</view>
+    <view class="delivery-item" wx:for="{{deliveryList}}" wx:key="key">
+      <text class="d-icon">{{item.key === 'pickup' ? '📍' : item.key === 'errand' ? '🏃' : '📦'}}</text>
+      <text class="d-name">{{item.label}}</text>
+      <text class="d-fee free">{{item.key === 'pickup' ? '自取无配送费' : '费用双方协商'}}</text>
+    </view>
+    <view class="meta mt">{{book.timeText}}发布 · {{book.campus || '校区待确认'}}</view>
+  </view>
+
+  <view class="card sec buddy-check"><view class="sec-title">教材对版，才是刚刚好</view><view class="check-copy">课程标签仅供查找；请以老师要求的ISBN、版次与上下册为准。学习码、答案册等附件需单独确认。</view><view class="buddy-tools"><view bindtap="copyChecklist">复制询书话术</view><view bindtap="askBuddy">书搭子交接指南 ›</view></view></view>
+  <!-- 同学信息 -->
+  <view class="card sec seller" bindtap="onSellerTap">
+    <image class="avatar" src="{{seller.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <view class="flex-1">
+      <view class="seller-name ellipsis">
+        {{seller.nickname || 'CTBU同学'}}
+        <text wx:if="{{seller.verified}}" class="verified-badge">✓已认证</text>
+      </view>
+      <view class="meta">{{seller.department || '重庆工商大学'}} · 信用分 {{seller.creditScore || 100}}</view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+
+  <!-- 相关书籍 -->
+  <view class="card sec" wx:if="{{relatedBooks.length}}">
+    <view class="sec-title">同课程在架</view>
+    <view class="related-item" wx:for="{{relatedBooks}}" wx:key="_id" bindtap="openRelated" data-id="{{item._id}}">
+      <image class="related-cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="flex-1">
+        <view class="ellipsis related-title">{{item.title}}</view>
+        <view class="meta">¥{{item.price}} · {{item.condition}}品</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar safe-bottom">
+    <view class="bar-chat" bindtap="onChat">💬 聊一聊</view>
+    <view class="bar-buy {{book.status !== 'onsale' ? 'disabled' : ''}}" bindtap="onBuy">{{book.status === 'onsale' ? '约好时间取书' : '已约定 / 已下架'}}</view>
+  </view>
+  <view class="bar-placeholder"></view>
+</view>

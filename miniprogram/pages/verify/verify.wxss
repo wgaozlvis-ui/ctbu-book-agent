@@ -1,0 +1,41 @@
+/* pages/verify/verify.wxss */
+.page { padding: 24rpx; }
+
+.intro { text-align: center; padding: 48rpx 32rpx; margin-bottom: 20rpx; }
+.intro-icon { font-size: 72rpx; }
+.intro-title { font-size: 34rpx; font-weight: 700; margin-top: 16rpx; }
+.intro-desc { font-size: 24rpx; color: #9aa0b4; margin-top: 12rpx; line-height: 38rpx; }
+
+.form-row {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #f2f3f7;
+}
+.form-label { width: 150rpx; font-size: 26rpx; color: #646a7c; flex-shrink: 0; }
+.form-input { flex: 1; font-size: 28rpx; }
+.picker-val { flex: 1; font-size: 28rpx; color: var(--primary); }
+
+.submit-btn { margin-top: 40rpx; }
+
+.required { color: var(--danger); margin-left: 4rpx; font-weight: 700; }
+.tip {
+  text-align: center;
+  color: var(--text-3);
+  font-size: 22rpx;
+  margin-top: 20rpx;
+}
+
+.status-card { text-align: center; padding: 64rpx 32rpx; }
+.status-icon { font-size: 88rpx; }
+.status-title { font-size: 36rpx; font-weight: 700; margin-top: 24rpx; }
+.status-desc { font-size: 24rpx; color: #9aa0b4; margin-top: 16rpx; line-height: 38rpx; }
+.status-card.rejected { border: 2rpx solid #feeeec; }
+
+/* 学号解析提示 */
+.sid-hint { margin: 20rpx 0 8rpx; padding: 20rpx 24rpx; background: #f5f8ff; border-radius: 12rpx; }
+.sid-hint-title { font-size: 24rpx; color: #646a7c; }
+.sid-hint-row { display: flex; flex-wrap: wrap; margin-top: 12rpx; }
+.sid-hint-row text { font-size: 24rpx; color: var(--primary); background: #fff; border-radius: 8rpx; padding: 6rpx 16rpx; margin: 0 12rpx 8rpx 0; }
+.sid-hint-tip { font-size: 22rpx; color: #9aa0b4; margin-top: 8rpx; line-height: 34rpx; }
+.sid-err { margin-top: 16rpx; font-size: 24rpx; color: var(--danger); }

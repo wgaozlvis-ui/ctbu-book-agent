@@ -1,0 +1,117 @@
+/* app.wxss - 全局样式 CTBU二手书 */
+page {
+  --primary: #31593d;
+  --primary-light: #e9eee2;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --text-1: #294635;
+  --text-2: #646A7C;
+  --text-3: #9AA0B4;
+  --bg: #f5f5ed;
+  --card: #FFFFFF;
+  --radius: 16rpx;
+  background: var(--bg);
+  color: var(--text-1);
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+}
+
+/* 通用卡片 */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24rpx;
+}
+
+/* 品相标签 */
+.cond-tag {
+  display: inline-block;
+  font-size: 20rpx;
+  font-weight: 600;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+}
+.cond-S { background: #E7F8F1; color: #0E9F6E; }
+.cond-A { background: var(--primary-light); color: var(--primary); }
+.cond-B { background: #FEF3E2; color: #D97706; }
+.cond-C { background: #FEECEC; color: #DC2626; }
+
+/* 课程标签 */
+.course-tag {
+  display: inline-block;
+  font-size: 20rpx;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+}
+
+/* 价格 */
+.price {
+  color: #E0342E;
+  font-weight: 700;
+}
+.price-symbol { font-size: 22rpx; }
+.price-value { font-size: 36rpx; }
+
+/* 主按钮 */
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 88rpx;
+  text-align: center;
+  border: none;
+}
+.btn-primary.disabled { opacity: 0.5; }
+.btn-primary::after { border: none; }
+
+/* 次按钮 */
+.btn-ghost {
+  background: #fff;
+  color: var(--primary);
+  border: 2rpx solid var(--primary);
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 84rpx;
+  text-align: center;
+}
+.btn-ghost::after { border: none; }
+
+/* 空状态 */
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+  color: var(--text-3);
+  font-size: 26rpx;
+}
+.empty-icon { font-size: 88rpx; margin-bottom: 24rpx; }
+
+/* 单行省略 */
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ellipsis-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 安全区域 */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* flex 工具 */
+.flex-row { display: flex; align-items: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-1 { flex: 1; min-width: 0; }

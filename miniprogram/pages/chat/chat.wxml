@@ -1,0 +1,42 @@
+<!--pages/chat/chat.wxml - IM聊天-->
+<view class="chat-page">
+  <!-- 关联书籍条 -->
+  <view class="book-bar" bindtap="onBookTap" wx:if="{{bookTitle}}">
+    <text>📖</text>
+    <text class="ellipsis book-bar-title">正在沟通：{{bookTitle}}</text>
+    <text class="book-bar-link">查看 ›</text>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="msg-list" scroll-y scroll-into-view="{{scrollToView}}" scroll-with-animation>
+    <view wx:if="{{loading}}" class="empty-box"><text class="empty-icon">💬</text>加载中...</view>
+    <view wx:for="{{messages}}" wx:key="_id" id="msg-{{index}}" class="msg-row {{item.mine ? 'mine' : ''}}">
+      <view wx:if="{{!item.mine}}" class="msg-avatar">{{peerFirstName}}</view>
+      <view class="msg-bubble {{item.mine ? 'mine-bubble' : ''}}">
+        <image
+          wx:if="{{item.type === 'image'}}"
+          class="msg-img"
+          src="{{item.content}}"
+          mode="aspectFill"
+          bindtap="onPreviewImage"
+          data-url="{{item.content}}"
+        />
+        <text wx:else>{{item.content}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar safe-bottom">
+    <view class="img-btn" bindtap="sendImage">🖼</view>
+    <input
+      class="chat-input"
+      placeholder="发消息..."
+      value="{{input}}"
+      confirm-type="send"
+      bindinput="onInput"
+      bindconfirm="sendText"
+    />
+    <view class="send-btn {{input ? '' : 'disabled'}}" bindtap="sendText">发送</view>
+  </view>
+</view>

@@ -1,0 +1,174 @@
+<!--pages/login/login.wxml - 登录页（单页式授权登录）-->
+<view class="lp">
+
+  <!-- 品牌区 -->
+  <view class="hero">
+    <view class="hero-glow"></view>
+    <view class="hero-logo">📚</view>
+    <view class="hero-name">工商书搭子</view>
+    <view class="hero-slogan">教材信息 · 记录 / 整理 / 检索</view>
+    <view class="hero-tags">
+      <text class="htag">免费使用</text>
+      <text class="htag">无需付费</text>
+      <text class="htag">CTBU 学号认证</text>
+    </view>
+  </view>
+
+  <!-- 切换账号时的当前账号提示 -->
+  <view wx:if="{{from === 'switch' && currentUser}}" class="switch-bar">
+    <view class="sb-label">当前账号</view>
+    <image wx:if="{{currentUser.avatarUrl}}" class="sb-avatar" src="{{currentUser.avatarUrl}}" mode="aspectFill" />
+    <text class="sb-name">{{currentUser.nickname || '微信用户'}}</text>
+    <view class="sb-badge">待切换</view>
+  </view>
+
+  <!-- 头像 / 昵称 -->
+  <view class="card form-card">
+    <view class="fc-title">完善头像与昵称</view>
+
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" hover-class="none">
+      <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-ph">👤</view>
+      <view class="avatar-mask">点击设置</view>
+    </button>
+
+    <input
+      class="nick-input"
+      type="nickname"
+      value="{{nickname}}"
+      placeholder="请输入昵称（最多16字）"
+      maxlength="16"
+      placeholder-class="nick-ph"
+      bindinput="onNickInput"
+      bindblur="onNickBlur"
+    />
+    <view class="fc-hint">头像与昵称仅用于在本小程序内展示，你可随时修改</view>
+  </view>
+
+  <!-- CTBU 学号 + 专业认证 -->
+  <view wx:if="{{!alreadyVerified}}" class="card form-card">
+    <view class="fc-title">🎓 CTBU 学号认证</view>
+    <view class="fc-sub">需填写重庆工商大学 10 位学号、所在学院与专业；学号、真实姓名仅用于校内身份核验，不会公开展示。选项已按学校 2025 年招生专业设置预置，找不到可选「手动填写」。</view>
+
+    <view class="fr">
+      <text class="fl">学号<text class="req">*</text></text>
+      <input
+        class="fi"
+        type="number"
+        placeholder="10位学号，如 2023436430"
+        value="{{studentId}}"
+        bindinput="onSidInput"
+        maxlength="{{sidLength}}"
+        placeholder-class="fi-ph"
+      />
+    </view>
+
+    <!-- 学号解析结果 -->
+    <view wx:if="{{sidInfo && sidInfo.valid}}" class="sid-hint">
+      <view class="sh-title">学号解析</view>
+      <view class="sh-row">
+        <text class="sh-chip">{{sidInfo.entranceYear}}级</text>
+        <text class="sh-chip">学院代码 {{sidInfo.collegeCode}}</text>
+        <text class="sh-chip">{{sidInfo.classNo}}班</text>
+        <text class="sh-chip">序号 {{sidInfo.seqNo}}</text>
+      </view>
+      <view class="sh-tip">年级已自动带出为 {{sidInfo.entranceYear}}级，无需手动选择</view>
+    </view>
+    <view wx:elif="{{studentId.length > 0 && sidInfo}}" class="sid-err">{{sidInfo.message}}</view>
+
+    <view class="fr">
+      <text class="fl">学院<text class="req">*</text></text>
+      <picker range="{{deptOptions}}" value="{{deptIndex}}" bindchange="onDeptChange">
+        <view class="pv {{deptIndex >= 0 ? '' : 'ph'}}">{{deptIndex >= 0 ? deptOptions[deptIndex] : '请选择学院'}} ▾</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{deptOther}}" class="fr">
+      <text class="fl">学院名称<text class="req">*</text></text>
+      <input
+        class="fi"
+        placeholder="请填写学院全称"
+        value="{{deptCustom}}"
+        bindinput="onDeptCustom"
+        maxlength="30"
+        placeholder-class="fi-ph"
+      />
+    </view>
+
+    <view wx:if="{{!deptOther}}" class="fr">
+      <text class="fl">专业<text class="req">*</text></text>
+      <picker range="{{majorList}}" value="{{majorIndex}}" bindchange="onMajorChange" disabled="{{deptIndex < 0}}">
+        <view class="pv {{majorIndex >= 0 ? '' : 'ph'}}">
+          {{majorIndex >= 0 ? majorList[majorIndex] : (deptIndex < 0 ? '请先选择学院' : '请选择专业')}} ▾
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{majorOther}}" class="fr">
+      <text class="fl">专业名称<text class="req">*</text></text>
+      <input
+        class="fi"
+        placeholder="请填写专业全称，如：计算机科学与技术"
+        value="{{majorCustom}}"
+        bindinput="onMajorCustom"
+        maxlength="30"
+        placeholder-class="fi-ph"
+      />
+    </view>
+
+    <view class="fr">
+      <text class="fl">真实姓名<text class="req">*</text></text>
+      <input
+        class="fi"
+        placeholder="用于身份核验，不公开展示"
+        value="{{realName}}"
+        bindinput="onRealNameInput"
+        maxlength="20"
+        placeholder-class="fi-ph"
+      />
+    </view>
+
+    <view class="fc-hint">认证通过后即可录入教材、发布需求、联系同学</view>
+  </view>
+
+  <!-- 已认证账号：无需重复填写 -->
+  <view wx:else class="card verified-card">
+    <text class="vc-icon">✅</text>
+    <view class="vc-body">
+      <view class="vc-title">该账号已完成 CTBU 学号认证</view>
+      <view class="vc-desc">无需重复填写学号与专业，直接登录即可</view>
+    </view>
+  </view>
+
+  <!-- 登录按钮 -->
+  <view class="btn-area">
+    <button class="btn-primary main-btn" hover-class="btn-hover" bindtap="doLogin">
+      微信一键登录
+      <text wx:if="{{logging}}" class="btn-loading"> · 登录中</text>
+    </button>
+    <button class="btn-ghost sub-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">
+      📱 手机号快捷登录
+    </button>
+  </view>
+
+  <!-- 协议勾选：默认不勾选，需用户主动同意 -->
+  <view class="agree" bindtap="toggleAgree">
+    <view class="check {{agreed ? 'on' : ''}}"><text wx:if="{{agreed}}">✓</text></view>
+    <view class="agree-text">
+      我已阅读并同意
+      <text class="link" catchtap="openDoc" data-type="service">《用户协议》</text>
+      和
+      <text class="link" catchtap="openDoc" data-type="privacy">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- 暂不登录 -->
+  <view class="skip" bindtap="skipLogin">暂不登录，先逛逛 ›</view>
+
+  <!-- 已登录进入时的退出入口 -->
+  <view wx:if="{{from === 'switch'}}" class="logout-area">
+    <text class="logout-link" bindtap="confirmLogout">退出当前账号</text>
+  </view>
+
+  <view class="foot">个人开发的免费工具 · 校园互助 · 不涉及任何资金往来</view>
+</view>

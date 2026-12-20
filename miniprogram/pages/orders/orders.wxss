@@ -1,0 +1,31 @@
+/* pages/orders/orders.wxss */
+.page { padding: 20rpx; }
+
+.tab-bar {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+.o-tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #646a7c;
+}
+.o-tab.on { color: var(--primary); font-weight: 700; border-bottom: 6rpx solid var(--primary); }
+
+.order-row { display: flex; gap: 20rpx; margin-bottom: 16rpx; }
+.thumb { width: 110rpx; height: 146rpx; border-radius: 10rpx; background: #eef0f5; flex-shrink: 0; }
+.o-title { font-size: 28rpx; font-weight: 600; max-width: 400rpx; }
+.o-status { font-size: 24rpx; flex-shrink: 0; }
+.o-paid { color: var(--primary); }
+.o-confirmed { color: var(--primary); }
+.o-completed { color: #0e9f6e; }
+.o-cancelled { color: #9aa0b4; }
+.o-unpaid { color: #ef4444; }
+.o-delivering { color: #d97706; }
+.o-meta { font-size: 22rpx; color: #9aa0b4; margin: 10rpx 0; }
+.o-arrow { font-size: 22rpx; color: #c3c8d5; }

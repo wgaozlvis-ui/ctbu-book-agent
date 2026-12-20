@@ -1,0 +1,247 @@
+/* pages/login/login.wxml - 登录页样式 */
+.lp {
+  min-height: 100vh;
+  padding: 0 32rpx 60rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 品牌区 ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -32rpx 28rpx;
+  padding: 72rpx 32rpx 64rpx;
+  background: linear-gradient(135deg, #4a6ef5 0%, #6a8bff 55%, #8aa4ff 100%);
+  border-radius: 0 0 40rpx 40rpx;
+  text-align: center;
+  color: #fff;
+}
+.hero-glow {
+  position: absolute;
+  top: -140rpx;
+  right: -80rpx;
+  width: 340rpx;
+  height: 340rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+.hero-logo {
+  position: relative;
+  width: 132rpx;
+  height: 132rpx;
+  margin: 0 auto 24rpx;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 32rpx;
+  font-size: 66rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.08);
+}
+.hero-name { position: relative; font-size: 42rpx; font-weight: 800; letter-spacing: 2rpx; }
+.hero-slogan { position: relative; margin-top: 12rpx; font-size: 24rpx; opacity: 0.92; }
+.hero-tags { position: relative; margin-top: 22rpx; display: flex; justify-content: center; gap: 16rpx; }
+.htag {
+  font-size: 20rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== 当前账号（切换态） ===== */
+.switch-bar {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #e8ebf5;
+}
+.sb-label { font-size: 22rpx; color: var(--text-3); }
+.sb-avatar { width: 44rpx; height: 44rpx; border-radius: 50%; }
+.sb-name { flex: 1; font-size: 26rpx; font-weight: 600; color: var(--text-1); }
+.sb-badge {
+  font-size: 20rpx;
+  color: var(--warning);
+  background: #fef3e2;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+/* ===== 表单卡 ===== */
+.form-card { padding: 32rpx 28rpx; }
+.fc-title { font-size: 28rpx; font-weight: 700; margin-bottom: 28rpx; }
+
+.avatar-btn {
+  width: 152rpx;
+  height: 152rpx;
+  padding: 0;
+  margin: 0 auto 28rpx;
+  border-radius: 50%;
+  background: #f3f5fb;
+  position: relative;
+  overflow: hidden;
+  border: 2rpx dashed #d5dbea;
+  line-height: normal;
+}
+.avatar-btn::after { border: none; }
+.avatar-img { width: 100%; height: 100%; display: block; }
+.avatar-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 62rpx;
+  color: #c3c8d5;
+}
+.avatar-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 20rpx;
+  text-align: center;
+  padding: 6rpx 0;
+}
+
+.nick-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 88rpx;
+  background: #f3f5fb;
+  border-radius: 44rpx;
+  padding: 0 32rpx;
+  font-size: 28rpx;
+  color: var(--text-1);
+}
+.nick-ph { color: var(--text-3); }
+.fc-hint { margin-top: 18rpx; font-size: 22rpx; color: var(--text-3); line-height: 32rpx; }
+
+/* ===== CTBU 学号认证表单 ===== */
+.fc-sub { font-size: 22rpx; color: var(--text-3); line-height: 34rpx; margin-bottom: 24rpx; }
+
+.fr {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f0f2f8;
+}
+.fr:last-of-type { border-bottom: none; }
+.fl {
+  flex: none;
+  width: 150rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.req { color: var(--danger); margin-left: 4rpx; }
+.fi {
+  flex: 1;
+  height: 60rpx;
+  font-size: 28rpx;
+  color: var(--text-1);
+  text-align: right;
+}
+.fi-ph { color: #c3c8d5; font-size: 26rpx; }
+.pv {
+  flex: 1;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 28rpx;
+  color: var(--text-1);
+  text-align: right;
+}
+.pv.ph { color: #c3c8d5; }
+
+/* 学号解析提示 */
+.sid-hint {
+  margin: 18rpx 0 8rpx;
+  background: #f4f7ff;
+  border-radius: 16rpx;
+  padding: 20rpx 22rpx;
+}
+.sh-title { font-size: 22rpx; color: var(--primary); font-weight: 600; margin-bottom: 12rpx; }
+.sh-row { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.sh-chip {
+  font-size: 22rpx;
+  color: var(--text-2);
+  background: #fff;
+  border: 1rpx solid #e3e9fb;
+  border-radius: 8rpx;
+  padding: 6rpx 14rpx;
+}
+.sh-tip { margin-top: 14rpx; font-size: 21rpx; color: var(--text-3); line-height: 30rpx; }
+.sid-err {
+  margin: 16rpx 0 8rpx;
+  font-size: 22rpx;
+  color: var(--danger);
+  background: #fff1f1;
+  border-radius: 12rpx;
+  padding: 14rpx 20rpx;
+}
+
+/* 已认证账号提示卡 */
+.verified-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx 28rpx;
+}
+.vc-icon { font-size: 44rpx; }
+.vc-title { font-size: 27rpx; font-weight: 600; color: var(--text-1); }
+.vc-desc { margin-top: 8rpx; font-size: 22rpx; color: var(--text-3); line-height: 32rpx; }
+
+/* ===== 按钮 ===== */
+.btn-area { margin-top: 36rpx; }
+.main-btn { line-height: 96rpx; font-size: 32rpx; }
+.btn-hover { opacity: 0.88; }
+.btn-loading { font-size: 26rpx; opacity: 0.85; }
+.sub-btn { margin-top: 20rpx; line-height: 92rpx; font-size: 30rpx; }
+
+/* ===== 协议 ===== */
+.agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-top: 32rpx;
+  padding: 0 8rpx;
+}
+.check {
+  flex: none;
+  width: 34rpx;
+  height: 34rpx;
+  margin-top: 4rpx;
+  border-radius: 50%;
+  border: 2rpx solid #c9cfdd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #fff;
+  transition: all 0.15s;
+}
+.check.on { background: var(--primary); border-color: var(--primary); }
+.agree-text { flex: 1; font-size: 24rpx; color: var(--text-2); line-height: 40rpx; }
+.link { color: var(--primary); }
+
+/* ===== 其他 ===== */
+.skip {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+.logout-area { margin-top: 36rpx; text-align: center; }
+.logout-link { font-size: 26rpx; color: var(--danger); }
+.foot {
+  margin-top: 60rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #b6bcd0;
+  line-height: 32rpx;
+}

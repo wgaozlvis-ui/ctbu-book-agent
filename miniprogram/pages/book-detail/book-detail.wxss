@@ -1,0 +1,114 @@
+/* pages/book-detail/book-detail.wxss */
+.page { padding-bottom: 40rpx; }
+
+.swiper-wrap { position: relative; }
+.swiper { height: 560rpx; }
+.swiper-img { width: 100%; height: 100%; }
+.swiper-count {
+  position: absolute;
+  right: 24rpx;
+  bottom: 24rpx;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 4rpx 20rpx;
+  border-radius: 24rpx;
+}
+
+.sec { margin: 20rpx; }
+
+.price .original {
+  font-size: 24rpx;
+  color: #9aa0b4;
+  font-weight: 400;
+  margin-left: 16rpx;
+  text-decoration: line-through;
+}
+
+.book-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-top: 16rpx;
+  line-height: 48rpx;
+}
+
+.meta { font-size: 24rpx; color: #9aa0b4; margin-top: 10rpx; }
+.mt { margin-top: 20rpx; }
+
+.course-wrap { margin-top: 20rpx; display: flex; flex-wrap: wrap; gap: 12rpx; }
+.course-big { font-size: 24rpx; padding: 8rpx 20rpx; }
+
+.checklist { margin-top: 24rpx; background: #f8f9fc; border-radius: 12rpx; padding: 20rpx; }
+.checklist-title { font-size: 24rpx; color: #646a7c; margin-bottom: 16rpx; }
+.checklist-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.check-item { font-size: 24rpx; color: #10b981; width: calc(50% - 8rpx); }
+.check-item.bad { color: #ef4444; }
+
+.sec-title { font-size: 30rpx; font-weight: 700; margin-bottom: 20rpx; }
+
+.delivery-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f2f3f7;
+}
+.delivery-item:last-child { border-bottom: none; }
+.d-icon { margin-right: 16rpx; font-size: 32rpx; }
+.d-name { flex: 1; font-size: 28rpx; }
+.d-fee { color: #e0342e; font-size: 26rpx; font-weight: 600; }
+.d-fee.free { color: #10b981; }
+
+.seller { display: flex; align-items: center; }
+.avatar { width: 88rpx; height: 88rpx; border-radius: 50%; margin-right: 20rpx; background: #eef0f5; }
+.seller-name { font-size: 30rpx; font-weight: 600; }
+.verified-badge {
+  font-size: 20rpx;
+  color: #10b981;
+  background: #e7f8f1;
+  border-radius: 8rpx;
+  padding: 2rpx 10rpx;
+  margin-left: 12rpx;
+  font-weight: 400;
+}
+.arrow { color: #c3c8d5; font-size: 36rpx; }
+
+.related-item { display: flex; align-items: center; padding: 16rpx 0; gap: 20rpx; }
+.related-cover { width: 100rpx; height: 130rpx; border-radius: 8rpx; background: #eef0f5; }
+.related-title { font-size: 26rpx; color: #294635; }
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  display: flex;
+  padding: 16rpx 24rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(31, 35, 41, 0.06);
+  z-index: 100;
+}
+.bar-chat {
+  width: 200rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: 2rpx solid var(--primary);
+  color: var(--primary);
+  border-radius: 44rpx 0 0 44rpx;
+  font-size: 28rpx;
+}
+.bar-buy {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 0 44rpx 44rpx 0;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.bar-placeholder { height: 160rpx; }
+
+.sec { border-radius: 24rpx; border: 1rpx solid #e6e9dd; }.checklist { background: #f3f4eb; }.check-copy { font-size: 24rpx; line-height: 1.9; color: #7b886d; }.buddy-tools { display: flex; gap: 16rpx; margin-top: 24rpx; }.buddy-tools view { background: #eaf0df; color: #47623d; border-radius: 13rpx; padding: 18rpx; font-size: 23rpx; }.bar-buy.disabled { opacity: .45; }.bottom-bar { padding-bottom: calc(16rpx + env(safe-area-inset-bottom)); }

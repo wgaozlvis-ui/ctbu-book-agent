@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="header-card"><view class="h-kicker">CTBU / BOOK WISHES</view><view class="h-title">你的书，可能正被需要。</view><view class="h-sub">一本刚好闲置，一位刚好想读。</view><view class="h-btn" bindtap="goPublish">＋ 写下我的求购</view></view>
+  <view class="wall-bar"><view class="wall-tabs"><text class="wall-tab {{!mine ? 'on' : ''}}" data-mine="false" bindtap="changeTab">同学在找</text><text class="wall-tab {{mine ? 'on' : ''}}" data-mine="true" bindtap="changeTab">我的求购</text></view><picker range="{{campuses}}" value="{{campusIndex}}" bindchange="onCampusChange"><text class="wall-campus">{{campus || '全部校区'}} ⌄</text></picker></view>
+  <view wx:for="{{wanteds}}" wx:key="_id" class="card wanted-item">
+    <view class="w-top"><view class="w-user"><text class="w-avatar">{{item.deptFirst}}</text><view class="w-identity"><view class="w-name">{{item.userNickname || '工商同学'}}</view><view class="w-meta">{{item.campus || '不限校区'}} · {{item.timeText}}</view></view></view><view class="w-price">{{item.expectPrice ? '≤ ¥' + item.expectPrice : '价格可议'}}</view></view>
+    <view class="w-title">{{item.title}}</view>
+    <view wx:if="{{item.edition || item.isbn}}" class="w-version">{{item.edition}} <text wx:if="{{item.isbn}}">ISBN {{item.isbn}}</text></view>
+    <view class="w-tags"><text wx:if="{{item.course}}" class="course-tag">{{item.course}}</text><text wx:if="{{item.condition}}" class="cond-tag cond-{{item.condition}}">{{item.condition}}品及以上</text><text class="deadline-tag">还有{{item.daysLeft}}天</text><text wx:if="{{item.isMine}}" class="deadline-tag">我发布的</text></view>
+    <view class="w-actions"><view wx:if="{{item.isMine}}" class="w-close" data-id="{{item._id}}" bindtap="closeWanted">已找到 / 关闭</view><view class="w-search-btn" data-id="{{item._id}}" bindtap="onSearchFor">去书架找找</view><view wx:if="{{!item.isMine}}" class="w-offer" data-id="{{item._id}}" bindtap="offerBook">我有这本</view></view>
+  </view>
+  <view wx:if="{{loading}}" class="empty-box">正在看看同学们的愿望…</view>
+  <view wx:elif="{{error}}" class="empty-box"><text>{{error}}</text><view class="empty-btn" bindtap="retry">重新加载</view></view>
+  <view wx:elif="{{!wanteds.length}}" class="empty-box"><view class="empty-mark">求</view><text>{{mine ? '你还没有有效的求购' : '这个校区还没有有效求购'}}</text><view class="empty-btn" bindtap="goPublish">发个求购，等一本好书</view></view>
+  <view wx:if="{{noMore && wanteds.length}}" class="load-end">愿每一份期待，都能找到回应。</view>
+  <view class="wall-note">求购保留30天 · 匹配后生成站内通知</view><view class="tab-placeholder"></view>
+</view>

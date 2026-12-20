@@ -1,0 +1,18 @@
+<!--custom-tab-bar/index.wxml-->
+<view class="tab-bar safe-bottom">
+  <view
+    wx:for="{{list}}"
+    wx:key="path"
+    class="tab-item {{item.center ? 'center-item' : ''}} {{selected === index ? 'active' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.path}}"
+    bindtap="switchTab"
+  >
+    <view wx:if="{{item.center}}" class="center-btn">{{item.icon}}</view>
+    <block wx:else>
+      <view class="tab-icon line-{{item.icon}}"><view class="icon-detail"></view></view>
+      <view class="tab-text">{{item.text}}</view>
+      <view wx:if="{{item.badge && unread > 0}}" class="tab-badge">{{unread > 99 ? '99+' : unread}}</view>
+    </block>
+  </view>
+</view>
